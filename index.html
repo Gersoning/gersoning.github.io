@@ -9,6 +9,11 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
+    <!-- ============================================================
+         ESTILOS GLOBALES (colores, base, botones, tarjetas, secciones)
+         Se usan en TODA la página. Cada sección tiene sus estilos propios
+         justo encima de su HTML.
+         ============================================================ -->
     <style>
         :root{
             --purple:#480080;
@@ -26,15 +31,7 @@
         body{font-family:"Instrument Sans",Arial,sans-serif;line-height:1.6;color:var(--ink);background:#fff}
         h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.2;font-weight:600}
         :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
-        /* NAV */
-        nav{background:var(--purple);display:flex;justify-content:space-between;align-items:center;padding:14px 8%;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
-        .logo{color:#fff;font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:700}
-        nav ul{display:flex;list-style:none;gap:24px;align-items:center}
-        nav a{text-decoration:none;color:#fff;font-weight:600;font-size:.95rem}
-        nav a:hover{color:var(--gold)}
-        nav .nav-cta{background:var(--gold);color:var(--deep);padding:9px 20px;border-radius:8px}
-        nav .nav-cta:hover{color:var(--deep)}
+        svg text{font-family:"Instrument Sans",Arial,sans-serif}
 
         /* BOTONES */
         .btn{background:var(--gold);color:var(--deep);padding:14px 30px;border-radius:8px;text-decoration:none;font:inherit;font-weight:700;display:inline-block;border:0;cursor:pointer}
@@ -42,27 +39,7 @@
         .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);padding:12px 26px}
         .acciones{display:flex;gap:12px;flex-wrap:wrap}
 
-        /* HERO */
-        .hero{background:linear-gradient(135deg,var(--deep),var(--purple));color:#fff;padding:80px 8%;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;min-height:85vh}
-        .hero h1{font-size:2.9rem;margin-bottom:18px}
-        .hero p{font-size:1.15rem;margin-bottom:22px;color:#eadcf6;max-width:50ch}
-        .etiquetas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-        .etiquetas span{background:var(--good);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 14px;font-size:.88rem;font-weight:600}
-
-        .mock{background:#fff;color:var(--ink);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
-        .mock-top{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:14px}
-        .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-        .kpi{background:var(--lav);border-radius:10px;padding:10px 12px}
-        .kpi small{display:block;font-size:.7rem;color:var(--muted)}
-        .kpi b{font-size:1.3rem;color:var(--purple)}
-        .leyenda{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-        .leyenda span{flex:1;min-width:140px;padding:8px;border-radius:8px;text-align:center;font-size:.76rem}
-        .l-verde{background:#e8f5e9;color:#2e7d32}
-        .l-rojo{background:#ffebee;color:#c62828}
-        .l-azul{background:#b8b8ff;color:#4a49d3}
-        svg text{font-family:"Instrument Sans",Arial,sans-serif}
-
-        /* SECCIONES */
+        /* SECCIONES (estructura común) */
         section{padding:80px 8%}
         .bg-white{background:#fff}
         .bg-lav{background:var(--lav)}
@@ -73,7 +50,7 @@
         .bg-purple .lead{color:#e6d6f5}
         .centro{text-align:center;margin-top:40px}
 
-        /* TARJETAS */
+        /* TARJETAS (comunes) */
         .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;max-width:1100px;margin:0 auto}
         .card{background:#fff;color:var(--ink);border-radius:14px;padding:26px;border:1px solid var(--line);border-top:5px solid var(--purple);box-shadow:0 6px 18px rgba(72,0,128,.1)}
         .bg-lav .card{border-color:#fff;border-top-color:var(--purple)}
@@ -81,63 +58,11 @@
         .ico{width:46px;height:46px;border-radius:12px;background:var(--lav);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px}
         .card h3{font-size:1.15rem;color:var(--purple);margin-bottom:6px}
         .card p{color:var(--muted);font-size:.97rem}
-        .card.bad{border-top-color:var(--bad)}
-        .card.bad h3{color:var(--bad)}
         .card ul{list-style:none;margin-top:10px}
         .card li{color:var(--muted);font-size:.95rem;padding:3px 0 3px 20px;position:relative}
         .card li::before{content:"✓";position:absolute;left:0;color:var(--good);font-weight:700}
-        .pregunta{margin-top:14px;padding:10px 14px;background:var(--lav);border-left:4px solid var(--gold);border-radius:6px;font-size:.92rem;color:var(--ink);font-style:italic}
-
-        /* TABLERO */
-        .tablero{max-width:1100px;margin:0 auto}
-        .tablero .cap{text-align:right;font-size:.8rem;color:var(--muted);margin-bottom:10px}
-        .kpis4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
-        .kpis4 .card{padding:18px 20px}
-        .kpis4 small{color:var(--muted);font-size:.82rem}
-        .kpis4 b{display:block;font-size:1.8rem;font-family:"Fraunces",Georgia,serif;color:var(--purple)}
-        .up{color:var(--good);font-weight:700;font-size:.85rem}
-        .down{color:var(--bad);font-weight:700;font-size:.85rem}
-        .full{grid-column:1/-1}
-        .row{display:grid;grid-template-columns:88px 1fr 42px;gap:10px;align-items:center;font-size:.85rem;margin-bottom:10px}
-        .track{background:var(--lav);border-radius:99px;height:12px;overflow:hidden}
-        .track i{display:block;height:100%;background:var(--purple);border-radius:99px}
-        .track i.low{background:var(--gold)}
-        .row b{text-align:right}
-        .alerta{font-size:.9rem;padding:10px 12px;border-radius:8px;margin-bottom:8px;border-left:4px solid}
-        .a-ok{background:#e8f5e9;color:#1b5e20;border-color:var(--good)}
-        .a-warn{background:#fff8e1;color:#6b4a00;border-color:var(--gold)}
-        .a-bad{background:#ffebee;color:#8e1c16;border-color:var(--bad)}
-        .analisis{background:var(--deep);color:#fff;border-radius:14px;padding:22px 26px;margin-top:22px}
-        .analisis h3{color:var(--gold);font-size:1.1rem;margin-bottom:8px}
-        .analisis p{color:#eadcf6;font-size:.96rem;margin-bottom:6px}
-        .donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-        .donut ul{list-style:none;font-size:.85rem}
-        .donut li{padding:2px 0;color:var(--muted)}
-        .donut li i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-        .nota-box{max-width:760px;margin:36px auto 0;background:#fff;color:var(--ink);border-left:6px solid var(--gold);padding:18px 24px;border-radius:10px}
-
-        /* PASOS */
-        .steps{counter-reset:paso}
-        .step{counter-increment:paso;position:relative;padding-top:50px}
-        .step::before{content:counter(paso);position:absolute;top:-20px;left:22px;width:42px;height:42px;border-radius:50%;background:var(--purple);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:4px solid #fff}
-        .hueco{border:2px dashed #cdb9e0;box-shadow:none;border-top:2px dashed #cdb9e0;text-align:center;color:var(--muted)}
-        .sectores{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
-        .sectores span{background:var(--lav);color:var(--purple);font-weight:700;padding:7px 18px;border-radius:99px}
-
-        /* FAQ */
-        .faq{max-width:720px;margin:0 auto;display:grid;gap:12px}
-        details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
-        summary{cursor:pointer;font-weight:700;color:var(--purple)}
-        details p{margin-top:8px;color:var(--muted)}
-
-        footer{background:var(--deep);color:#fff;text-align:center;padding:26px}
-
-        .wa-flotante{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:90}
 
         @media(max-width:860px){
-            .hero{grid-template-columns:1fr;padding:56px 6%;min-height:auto}
-            .hero h1{font-size:2.1rem}
-            nav ul li:not(:last-child){display:none}
             section{padding:60px 6%}
             h2{font-size:1.75rem}
         }
@@ -146,6 +71,26 @@
 
 <body>
 
+<!-- ================================================================
+     SECCIÓN 1: MENÚ DE NAVEGACIÓN
+     ================================================================ -->
+
+    <!-- 1 · CSS -->
+    <style>
+        nav{linear-gradient(135deg,var(--deep),var(--purple));display:flex;justify-content:space-between;align-items:center;padding:14px 8%;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+        .logo{color:#fff;font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:700}
+        nav ul{display:flex;list-style:none;gap:24px;align-items:center}
+        nav a{text-decoration:none;color:#fff;font-weight:600;font-size:.95rem}
+        nav a:hover{color:var(--gold)}
+        nav .nav-cta{background:var(--gold);color:var(--deep);padding:9px 20px;border-radius:8px}
+        nav .nav-cta:hover{color:var(--deep)}
+
+        @media(max-width:860px){
+            nav ul li:not(:last-child){display:none}
+        }
+    </style>
+
+    <!-- 1 · HTML -->
     <nav>
         <div class="logo">Gecp Solutions</div>
         <ul>
@@ -159,7 +104,39 @@
         </ul>
     </nav>
 
-    <!-- HERO -->
+
+<!-- ================================================================
+     SECCIÓN 2: HERO (INICIO)
+     ================================================================ -->
+
+    <!-- 2 · CSS -->
+    <style>
+        .hero{background:linear-gradient(135deg,var(--deep),var(--purple));color:#fff;padding:80px 8%;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;min-height:85vh}
+        .hero h1{font-size:2.9rem;margin-bottom:18px}
+        .hero p{font-size:1.15rem;margin-bottom:22px;color:#eadcf6;max-width:50ch}
+        .etiquetas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+        .etiquetas span{background:var(--good);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 14px;font-size:.88rem;font-weight:600}
+
+        /* Tarjeta de ejemplo (derecha del hero) */
+        .mock{background:#fff;color:var(--ink);border-radius:16px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+        .mock-top{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:14px}
+        .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+        .kpi{background:var(--lav);border-radius:10px;padding:10px 12px}
+        .kpi small{display:block;font-size:.7rem;color:var(--muted)}
+        .kpi b{font-size:1.3rem;color:var(--purple)}
+        .leyenda{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+        .leyenda span{flex:1;min-width:140px;padding:8px;border-radius:8px;text-align:center;font-size:.76rem}
+        .l-verde{background:#e8f5e9;color:#2e7d32}
+        .l-rojo{background:#ffebee;color:#c62828}
+        .l-azul{background:#b8b8ff;color:#4a49d3}
+
+        @media(max-width:860px){
+            .hero{grid-template-columns:1fr;padding:56px 6%;min-height:auto}
+            .hero h1{font-size:2.1rem}
+        }
+    </style>
+
+    <!-- 2 · HTML -->
     <section class="hero" id="inicio">
         <div>
             <h1>Ten el control de tu negocio. Conoce tus resultados y toma mejores decisiones.</h1>
@@ -171,7 +148,7 @@
             </div>
             <div class="acciones">
                 <a href="#contacto" class="btn cal">Agenda una reunión sin compromiso</a>
-                <a href="#dashboards" class="btn btn-ghost">Ver un indicadores</a>
+                <a href="#dashboards" class="btn btn-ghost">Ver ejemplo de indicadores</a>
             </div>
         </div>
 
@@ -179,15 +156,15 @@
             <div class="mock-top"><span>Resumen comercial</span><span>Datos ilustrativos</span></div>
             <div class="kpis">
                 <div class="kpi"><small>Ventas del año</small><b>$128M</b></div>
-                <div class="kpi"><small>Cumplimiento</small><b style="color: #4a49d3;">94%</b></div>
-                <div class="kpi"><small>vs año anterior</small><b style="color: #4a49d3;">+12%</b></div>
+                <div class="kpi"><small>Cumplimiento</small><b style="color: #c62828;">94%</b></div>
+                <div class="kpi"><small>vs año anterior</small><b style="color: #2e7d32;">+12%</b></div>
             </div>
             <!-- Gráfico: ventas vs presupuesto (línea punteada = presupuesto) -->
             <svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Ventas mensuales frente al presupuesto">
                 <line x1="10" y1="130" x2="350" y2="130" stroke="#e3d6f0" stroke-width="2"/>
                 <rect x="20" y="68" width="30" height="62" rx="3" fill="#b3261e"/>
                 <rect x="62" y="52" width="30" height="78" rx="3" fill="#b3261e"/>
-                <rect x="104" y="58" width="30" height="110" rx="3" fill="#1b7f4b"/>
+                <rect x="104" y="20" width="30" height="110" rx="3" fill="#1b7f4b"/>
                 <rect x="146" y="44" width="30" height="86" rx="3" fill="#1b7f4b"/>
                 <rect x="188" y="38" width="30" height="92" rx="3" fill="#1b7f4b"/>
                 <rect x="230" y="32" width="30" height="98" rx="3" fill="#1b7f4b"/>
@@ -208,23 +185,82 @@
         </div>
     </section>
 
-    <!-- PROBLEMAS -->
+
+<!-- ================================================================
+     SECCIÓN 3: PROBLEMAS EMPRESARIALES
+     ================================================================ -->
+
+    <!-- 3 · CSS -->
+    <style>
+        .card.bad{border-top-color:var(--bad)}
+        .card.bad h3{color:var(--bad)}
+    </style>
+
+    <!-- 3 · HTML -->
     <section id="problemas" class="bg-lav">
         <h2>¿Te suena familiar?</h2>
         <p class="lead">Lo que más escuchamos de gerentes que quieren más control de su empresa.</p>
+
         <div class="grid">
-            <div class="card bad"><div class="ico">🗂️</div><h3>¿Tu información está dispersa?</h3><p>Cada dato vive en un archivo o sistema distinto y nadie sabe cuál es la versión correcta.</p></div>
-            <div class="card bad"><div class="ico">⏳</div><h3>¿Tu equipo pierde horas armando reportes?</h3><p>Copiar, pegar y revisar a mano cada semana le quita tiempo a lo que sí importa.</p></div>
-            <div class="card bad"><div class="ico">🔍</div><h3>¿Te cuesta saber cómo va realmente el negocio?</h3><p>Cada área entrega un número distinto y los resultados llegan viejos o incompletos.</p></div>
-            <div class="card bad"><div class="ico">🎯</div><h3>¿Nadie le hace seguimiento a las metas?</h3><p>Los objetivos se definen, pero no se mide si se están cumpliendo.</p></div>
-            <div class="card bad"><div class="ico">🚨</div><h3>¿Te enteras de los problemas muy tarde?</h3><p>Sobrecostos y ventas por debajo de la meta se ven cuando ya no hay tiempo de corregir.</p></div>
+
+            <div class="card bad">
+                <div class="card-title">
+                    <span class="ico">🗂️</span>
+                    <h3>¿Tienes información dispersa?</h3>
+                </div>
+                <p>La información está distribuida en diferentes archivos y sistemas, dificultando tener una visión completa del negocio.</p>
+            </div>
+
+            <div class="card bad">
+                <div class="card-title">
+                    <span class="ico">⏳</span>
+                    <h3>¿Dedicas demasiado tiempo a los reportes?</h3>
+                </div>
+                <p>Tu equipo invierte horas recopilando, organizando y revisando información en lugar de analizar los resultados.</p>
+            </div>
+
+            <div class="card bad">
+                <div class="card-title">
+                    <span class="ico">🔍</span>
+                    <h3>¿No tienes claridad sobre tus resultados?</h3>
+                </div>
+                <p>La falta de información consolidada dificulta conocer el desempeño real de tu empresa.</p>
+            </div>
+
+            <div class="card bad">
+                <div class="card-title">
+                    <span class="ico">🎯</span>
+                    <h3>¿No sabes si estás cumpliendo tus metas?</h3>
+                </div>
+                <p>Sin indicadores de seguimiento, es difícil identificar desviaciones y tomar medidas a tiempo.</p>
+            </div>
+
+            <!-- <div class="card bad">
+                <div class="card-title">
+                    <span class="ico">🚨</span>
+                    <h3>¿Identificas los problemas demasiado tarde?</h3>
+                </div>
+                <p>Las desviaciones en ventas, costos y rentabilidad pueden pasar desapercibidas hasta afectar los resultados.</p>
+            </div> -->
+
         </div>
+
     </section>
 
-    <!-- INDICADORES POR ÁREA -->
+
+<!-- ================================================================
+     SECCIÓN 4: INDICADORES POR ÁREA
+     ================================================================ -->
+
+    <!-- 4 · CSS -->
+    <style>
+        .pregunta{margin-top:14px;padding:10px 14px;background:var(--deep);border-left:4px solid var(--gold);border-radius:6px;font-size:.92rem;color: #eadcf6;font-style:italic}
+    </style>
+
+    <!-- 4 · HTML -->
     <section id="indicadores" class="bg-white">
         <h2>¿Qué puedes controlar en tu empresa?</h2>
-        <p class="lead">Cuatro áreas, cada una con la pregunta de negocio que te ayuda a responder.</p>
+        <p class="lead">Ejemplo de cuatro áreas, cada una con la pregunta de negocio que te ayuda a responder.</p>
         <div class="grid">
             <div class="card"><div class="ico">📈</div><h3>Ventas y crecimiento</h3>
                 <ul><li>Ventas frente al presupuesto</li><li>Crecimiento</li><li>Ventas por producto y sucursal</li><li>Clientes nuevos y recurrentes</li></ul>
@@ -241,12 +277,68 @@
         </div>
     </section>
 
-    <!-- DEMOSTRACIÓN DE DASHBOARDS -->
+
+<!-- ================================================================
+     SECCIÓN 5: DEMOSTRACIÓN DE DASHBOARDS
+     ================================================================ -->
+
+    <!-- 5 · CSS -->
+    <style>
+        .tablero{max-width:1100px;margin:0 auto}
+        .tablero .cap{text-align:right;font-size:.8rem;color:var(--muted);margin-bottom:10px}
+
+        /* Tarjetas de KPI */
+        .kpis4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+        .kpis4 .card{padding:18px 20px}
+        .kpis4 small{color:var(--muted);font-size:.82rem}
+        .kpis4 b{display:block;font-size:1.8rem;font-family:"Fraunces",Georgia,serif;color:var(--purple)}
+        .up{color:var(--good);font-weight:700;font-size:.85rem}
+        .down{color:var(--bad);font-weight:700;font-size:.85rem}
+        .full{grid-column:1/-1}
+
+        /* Barras de cumplimiento */
+        .row{display:grid;grid-template-columns:88px 1fr 42px;gap:10px;align-items:center;font-size:.85rem;margin-bottom:10px}
+        .track{background:var(--lav);border-radius:99px;height:12px;overflow:hidden}
+        .track i{display:block;height:100%;background:var(--purple);border-radius:99px}
+        .track i.low{background:var(--gold)}
+        .row b{text-align:right}
+
+        /* Alertas */
+        .alerta{font-size:.9rem;padding:10px 12px;border-radius:8px;margin-bottom:8px;border-left:4px solid}
+        .alertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+        .alertas .alerta{margin-bottom:0}
+        .a-ok{background:#e8f5e9;color:#1b5e20;border-color:var(--good)}
+        .a-warn{background:#fff8e1;color:#6b4a00;border-color:var(--gold)}
+        .a-bad{background:#ffebee;color:#8e1c16;border-color:var(--bad)}
+
+        /* Cuadro de análisis */
+        .analisis{background:#fff;color:#fff;border-radius:14px;padding:22px 26px;margin-top:22px}
+        .analisis h3{color:var(--deep);font-size:1.1rem;margin-bottom:8px}
+        .analisis p{color:#eadcf6;font-size:.96rem;margin-bottom:6px}
+
+        /* Gráfico de dona */
+        .donut{display:flex;gap:18px;align-items:center;flex-wrap:nowrap}
+        .donut svg{flex-shrink:0}
+        .donut ul{list-style:none;font-size:.85rem}
+        .donut li{padding:2px 0;color:var(--muted)}
+        .donut li i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+    </style>
+
+    <!-- 5 · HTML -->
     <section id="dashboards" class="bg-lav">
         <h2>Así podría ver tus resultados un diariamente</h2>
         <p class="lead">Un ejemplo de cómo se consulta la información: indicadores, gráficos y alertas en un solo lugar.</p>
         <div class="tablero">
             <p class="cap">Todas las cifras son ilustrativas, no corresponden a clientes reales.</p>
+
+            <div class="card full">
+                <h3>Alertas</h3>
+                <div class="alertas">
+                    <div class="alerta a-ok">Línea A superó su presupuesto del mes.</div>
+                    <div class="alerta a-warn">Línea C va 24 pts por debajo de la meta.</div>
+                    <div class="alerta a-bad">Los clientes activos bajaron 5% y los costos subieron 9%.</div>
+                </div>
+            </div>
 
             <div class="kpis4">
                 <div class="card"><small>Ventas del mes</small><b>$128M</b><span class="up">▲ 12% vs año anterior</span></div>
@@ -286,7 +378,7 @@
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card full">
                     <h3>Alertas</h3>
                     <div class="alerta a-ok">Línea A superó su presupuesto del mes.</div>
                     <div class="alerta a-warn">Línea C va 24 pts por debajo de la meta.</div>
@@ -317,15 +409,25 @@
 
             <div class="analisis">
                 <h3>Qué está pasando y qué revisar</h3>
-                <p><b>Positivo:</b> las ventas llevan tres meses sobre el presupuesto y el margen mejoró.</p>
-                <p><b>Desviación:</b> la Línea C no llega a la meta. Conviene revisar precios, inventario y equipo comercial de esa línea.</p>
-                <p><b>Oportunidad:</b> hay menos clientes activos mientras los costos suben. Vale la pena contactar a quienes dejaron de comprar y renegociar los rubros más grandes.</p>
+                <p class="l-verde"><div class="ico">✅ </div><b>Positivo:</b> las ventas llevan tres meses sobre el presupuesto y el margen mejoró.</p>
+                <p class="l-rojo"><div class="ico">⚠️ </div><b>Desviación:</b> la Línea C no llega a la meta. Conviene revisar precios, inventario y equipo comercial de esa línea.</p>
+                <p class="l-azul"><div class="ico">💡 </div><b>Oportunidad:</b> hay menos clientes activos mientras los costos suben. Vale la pena contactar a quienes dejaron de comprar y renegociar los rubros más grandes.</p>
             </div>
         </div>
         <div class="centro"><a href="#contacto" class="btn cal" style="background:var(--purple);color:#fff">Agenda una reunión sin compromiso</a></div>
     </section>
 
-    <!-- SOLUCIONES Y SERVICIOS -->
+
+<!-- ================================================================
+     SECCIÓN 6: SOLUCIONES Y SERVICIOS
+     ================================================================ -->
+
+    <!-- 6 · CSS -->
+    <style>
+        .nota-box{max-width:760px;margin:36px auto 0;background:#fff;color:var(--ink);border-left:6px solid var(--gold);padding:18px 24px;border-radius:10px}
+    </style>
+
+    <!-- 6 · HTML -->
     <section id="servicios" class="bg-purple">
         <h2>Soluciones para cada etapa de tu control</h2>
         <p class="lead">Empezamos por ver tus resultados, seguimos con ahorrar tiempo y terminamos anticipando lo que viene.</p>
@@ -343,7 +445,19 @@
         <div class="nota-box">Recomendamos empezar por controlar tus resultados. Si tus datos ya están ordenados, también podemos trabajar directamente en la parte de anticipación.</div>
     </section>
 
-    <!-- METODOLOGÍA -->
+
+<!-- ================================================================
+     SECCIÓN 7: METODOLOGÍA (PASOS)
+     ================================================================ -->
+
+    <!-- 7 · CSS -->
+    <style>
+        .steps{counter-reset:paso}
+        .step{counter-increment:paso;position:relative;padding-top:50px}
+        .step::before{content:counter(paso);position:absolute;top:-20px;left:22px;width:42px;height:42px;border-radius:50%;background:var(--purple);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:4px solid #fff}
+    </style>
+
+    <!-- 7 · HTML -->
     <section id="proceso" class="bg-white">
         <h2>Así trabajamos</h2>
         <p class="lead">Cuatro pasos claros, de la primera conversación al acompañamiento.</p>
@@ -355,7 +469,19 @@
         </div>
     </section>
 
-    <!-- EXPERIENCIA Y CONFIANZA -->
+
+<!-- ================================================================
+     SECCIÓN 8: EXPERIENCIA Y CONFIANZA
+     ================================================================ -->
+
+    <!-- 8 · CSS -->
+    <style>
+        .hueco{border:2px dashed #cdb9e0;box-shadow:none;border-top:2px dashed #cdb9e0;text-align:center;color:var(--muted)}
+        .sectores{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
+        .sectores span{background:var(--lav);color:var(--purple);font-weight:700;padding:7px 18px;border-radius:99px}
+    </style>
+
+    <!-- 8 · HTML -->
     <section id="experiencia" class="bg-lav">
         <h2>Experiencia que respalda el trabajo</h2>
         <p class="lead">Trayectoria en análisis de datos, inteligencia de negocios, visualización y automatización.</p>
@@ -367,7 +493,20 @@
         </div>
     </section>
 
-    <!-- FAQ -->
+
+<!-- ================================================================
+     SECCIÓN 9: PREGUNTAS FRECUENTES
+     ================================================================ -->
+
+    <!-- 9 · CSS -->
+    <style>
+        .faq{max-width:720px;margin:0 auto;display:grid;gap:12px}
+        details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+        summary{cursor:pointer;font-weight:700;color:var(--purple)}
+        details p{margin-top:8px;color:var(--muted)}
+    </style>
+
+    <!-- 9 · HTML -->
     <section id="faq" class="bg-white">
         <h2>Preguntas frecuentes</h2>
         <p class="lead">Respuestas breves a lo que más nos preguntan.</p>
@@ -381,7 +520,18 @@
         </div>
     </section>
 
-    <!-- CONVERSIÓN -->
+
+<!-- ================================================================
+     SECCIÓN 10: CONVERSIÓN Y AGENDAMIENTO (CONTACTO)
+     (usa solo estilos globales: .btn, .btn-ghost, .acciones, .centro)
+     ================================================================ -->
+
+    <!-- 10 · CSS -->
+    <style>
+        /* Sin estilos propios: agrega aquí los de esta sección */
+    </style>
+
+    <!-- 10 · HTML -->
     <section id="contacto" class="bg-purple">
         <h2>¿Te gustaría tener mayor control de tu empresa?</h2>
         <p class="lead">Conversemos sobre cómo estás midiendo tus resultados y qué información necesitas para tomar mejores decisiones.</p>
@@ -393,11 +543,28 @@
         </div>
     </section>
 
+
+<!-- ================================================================
+     SECCIÓN 11: FOOTER Y BOTÓN FLOTANTE DE WHATSAPP
+     ================================================================ -->
+
+    <!-- 11 · CSS -->
+    <style>
+        footer{background:var(--deep);color:#fff;text-align:center;padding:26px}
+        .wa-flotante{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:90}
+    </style>
+
+    <!-- 11 · HTML -->
     <footer>
         <p>© 2026 Gecp Solutions · Barranquilla, Colombia</p>
     </footer>
 
     <a href="#" class="wa-flotante" id="wa-flotante" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
+
+
+<!-- ================================================================
+     SECCIÓN 12: JAVASCRIPT (enlaces de Calendly y WhatsApp)
+     ================================================================ -->
 
     <script>
         // CONFIGURA AQUÍ TUS ENLACES REALES
