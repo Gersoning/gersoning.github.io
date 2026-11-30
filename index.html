@@ -17,7 +17,7 @@
             --ink:#1d1230;
             --muted:#5d516d;
             --gold:#ffc83d;
-            --line:#e3d6f0;
+            --line:#e3d6f0; 
             --good:#1b7f4b;
             --bad:#b3261e;
         }
@@ -55,6 +55,8 @@
         .bars{display:flex;align-items:flex-end;gap:9px;height:120px;border-bottom:2px solid var(--line)}
         .bars span{flex:1;background:var(--purple);border-radius:4px 4px 0 0}
         .bars span.hl{background:var(--gold)}
+        .bars span.gr{background:var(--good)}
+        .bars span.rd{background:var(--bad)}
         .mock .alert{margin-top:12px;font-size:.8rem;background:#fff6dc;border-left:4px solid var(--gold);padding:8px 12px;border-radius:4px}
 
         /* SECCIONES */
@@ -153,7 +155,7 @@
             <h1>¿Cuánto tiempo pierde tu equipo armando cuadros en Excel?.</h1>
             <p>Automatizamos tus reportes con Power BI, con los KPIs que tu gerencia necesita siempre al día. Sin depender de nadie. Después, con machine learning, te mostramos qué va a pasar con tus ventas y tus clientes</p>
             <a href="#contacto" class="btn">Cuéntanos tu necesidad</a>
-            <a href="#manana" class="btn btn-ghost">¿Qué KPIs verías cada mañana?</a>
+            <a href="#manana" class="btn">¿Qué KPIs verías cada mañana?</a>
         </div>
 
         <div class="mock" aria-label="Ejemplo ilustrativo de un reporte">
@@ -164,10 +166,12 @@
                 <div class="kpi"><small>vs año anterior</small><b>+12%</b></div>
             </div>
             <div class="bars">
-                <span style="height:45%"></span><span style="height:55%"></span><span style="height:50%"></span>
-                <span style="height:68%"></span><span style="height:74%"></span><span style="height:82%"></span>
+                <span class="rd" style="height:45%"></span><span class="vd" style="height:55%"></span><span class="rd" style="height:50%"></span>
+                <span class="vd" style="height:68%"></span><span class="vd" style="height:74%"></span><span class="vd" style="height:82%"></span>
                 <span class="hl" style="height:60%"></span><span class="hl" style="height:66%"></span>
             </div>
+            <div class="alert">En verde: meses con presupuesto cumplido.</div>
+            <div class="alert">En rojo: meses con presupuesto incumplido.</div>
             <div class="alert">En amarillo: proyección con machine learning.</div>
         </div>
     </section>
