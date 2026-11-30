@@ -78,7 +78,7 @@
     <!-- 1 · CSS -->
     <style>
         nav{linear-gradient(135deg,var(--deep),var(--purple));display:flex;justify-content:space-between;align-items:center;padding:14px 8%;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
-        .logo{color:#fff;font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:700}
+        .logo{color:var(--purple);font-family:"Fraunces",Georgia,serif;font-size:1.35rem;font-weight:700}
         nav ul{display:flex;list-style:none;gap:24px;align-items:center}
         nav a{text-decoration:none;color:#fff;font-weight:600;font-size:.95rem}
         nav a:hover{color:var(--gold)}
@@ -205,32 +205,32 @@
 
             <div class="card bad">
                 <div class="card-title">
-                    <span class="ico">🗂️</span>
-                    <h3>¿Tienes información dispersa?</h3>
+                    <!-- <span class="ico">🗂️</span> -->
+                    <h3>🗂️ ¿Tienes información dispersa?</h3>
                 </div>
                 <p>La información está distribuida en diferentes archivos y sistemas, dificultando tener una visión completa del negocio.</p>
             </div>
 
             <div class="card bad">
                 <div class="card-title">
-                    <span class="ico">⏳</span>
-                    <h3>¿Dedicas demasiado tiempo a los reportes?</h3>
+                    <!-- <span class="ico">⏳</span> -->
+                    <h3>⏳ ¿Dedicas demasiado tiempo a los reportes?</h3>
                 </div>
                 <p>Tu equipo invierte horas recopilando, organizando y revisando información en lugar de analizar los resultados.</p>
             </div>
 
             <div class="card bad">
                 <div class="card-title">
-                    <span class="ico">🔍</span>
-                    <h3>¿No tienes claridad sobre tus resultados?</h3>
+                    <!-- <span class="ico">🔍</span> -->
+                    <h3>🔍 ¿No tienes claridad sobre tus resultados?</h3>
                 </div>
                 <p>La falta de información consolidada dificulta conocer el desempeño real de tu empresa.</p>
             </div>
 
             <div class="card bad">
                 <div class="card-title">
-                    <span class="ico">🎯</span>
-                    <h3>¿No sabes si estás cumpliendo tus metas?</h3>
+                    <!-- <span class="ico">🎯</span> -->
+                    <h3>🎯 ¿No sabes si estás cumpliendo tus metas?</h3>
                 </div>
                 <p>Sin indicadores de seguimiento, es difícil identificar desviaciones y tomar medidas a tiempo.</p>
             </div>
@@ -254,7 +254,7 @@
 
     <!-- 4 · CSS -->
     <style>
-        .pregunta{margin-top:14px;padding:10px 14px;background:var(--deep);border-left:4px solid var(--gold);border-radius:6px;font-size:.92rem;color: #eadcf6;font-style:italic}
+        .pregunta{margin-top:14px;padding:10px 14px;background:var(--deep);border-left:4px solid var(--gold);border-radius:6px;font-size:.92rem;color: #ffffff;font-style:italic}
     </style>
 
     <!-- 4 · HTML -->
@@ -262,16 +262,24 @@
         <h2>¿Qué puedes controlar en tu empresa?</h2>
         <p class="lead">Ejemplo de cuatro áreas, cada una con la pregunta de negocio que te ayuda a responder.</p>
         <div class="grid">
-            <div class="card"><div class="ico">📈</div><h3>Ventas y crecimiento</h3>
+            <div class="card">
+                <!-- <div class="ico">📈</div> -->
+                <h3>📈 Ventas y crecimiento</h3>
                 <ul><li>Ventas frente al presupuesto</li><li>Crecimiento</li><li>Ventas por producto y sucursal</li><li>Clientes nuevos y recurrentes</li></ul>
                 <p class="pregunta">¿Estoy vendiendo lo que planeé, y dónde?</p></div>
-            <div class="card"><div class="ico">💰</div><h3>Finanzas y rentabilidad</h3>
+            <div class="card">
+                <!-- <div class="ico">💰</div> -->
+                <h3>💰 Finanzas y rentabilidad</h3>
                 <ul><li>Ingresos, gastos y utilidad</li><li>Márgenes</li><li>Ejecución presupuestal</li><li>Cartera</li></ul>
                 <p class="pregunta">¿Mi negocio realmente está ganando dinero?</p></div>
-            <div class="card"><div class="ico">📦</div><h3>Operaciones e inventario</h3>
+            <div class="card">
+                <!-- <div class="ico">📦</div> -->
+                <h3>📦 Operaciones e inventario</h3>
                 <ul><li>Rotación de inventario</li><li>Costos operativos</li><li>Productividad</li><li>Cumplimiento de procesos</li></ul>
                 <p class="pregunta">¿Estoy operando con eficiencia o desperdiciando recursos?</p></div>
-            <div class="card"><div class="ico">🤝</div><h3>Clientes y oportunidades</h3>
+            <div class="card">
+                <!-- <div class="ico">🤝</div> -->
+                <h3>🤝 Clientes y oportunidades</h3>
                 <ul><li>Clientes activos</li><li>Retención y pérdida de clientes</li><li>Ticket promedio</li><li>Rentabilidad por cliente</li></ul>
                 <p class="pregunta">¿Qué clientes me convienen y cuáles estoy perdiendo?</p></div>
         </div>
@@ -321,7 +329,7 @@
         .donut svg{flex-shrink:0}
         .donut ul{list-style:none;font-size:.85rem}
         .donut li{padding:2px 0;color:var(--muted)}
-        .donut li i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+        .donut li i{display:inline-block;width:15px;height:10px;border-radius:50%;margin-right:6px}
     </style>
 
     <!-- 5 · HTML -->
@@ -330,15 +338,6 @@
         <p class="lead">Un ejemplo de cómo se consulta la información: indicadores, gráficos y alertas en un solo lugar.</p>
         <div class="tablero">
             <p class="cap">Todas las cifras son ilustrativas, no corresponden a clientes reales.</p>
-
-            <div class="card full">
-                <h3>Alertas</h3>
-                <div class="alertas">
-                    <div class="alerta a-ok">Línea A superó su presupuesto del mes.</div>
-                    <div class="alerta a-warn">Línea C va 24 pts por debajo de la meta.</div>
-                    <div class="alerta a-bad">Los clientes activos bajaron 5% y los costos subieron 9%.</div>
-                </div>
-            </div>
 
             <div class="kpis4">
                 <div class="card"><small>Ventas del mes</small><b>$128M</b><span class="up">▲ 12% vs año anterior</span></div>
@@ -378,7 +377,7 @@
                     </div>
                 </div>
 
-                <div class="card full">
+                <div class="card">
                     <h3>Alertas</h3>
                     <div class="alerta a-ok">Línea A superó su presupuesto del mes.</div>
                     <div class="alerta a-warn">Línea C va 24 pts por debajo de la meta.</div>
